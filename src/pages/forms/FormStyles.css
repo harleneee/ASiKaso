@@ -1,0 +1,47 @@
+.printable-form {
+  max-width: 8.5in;
+  margin: 0 auto;
+  background: white;
+  padding: 0.5in;
+}
+
+.form-print-line {
+  border: none;
+  border-bottom: 1px solid #000;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+}
+
+.form-print-line:focus {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .printable-form, .printable-form * {
+    visibility: visible;
+  }
+  .printable-form {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .form-print-line {
+    border-bottom: 1px solid #000 !important;
+  }
+}
